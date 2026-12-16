@@ -112,6 +112,7 @@ export default function App() {
           email: email.trim(),
           password,
           options: {
+            emailRedirectTo: 'https://seyedaraddaryabari.github.io/kelas/',
             data: { full_name: name.trim() }
           }
         })
@@ -151,7 +152,9 @@ export default function App() {
 
     const { error } = await supabase.auth.resetPasswordForEmail(
       email.trim(),
-      { redirectTo: window.location.origin + window.location.pathname }
+      {
+        redirectTo: 'https://seyedaraddaryabari.github.io/kelas/'
+      }
     )
 
     if (error) setAuthError(translateAuthError(error))
